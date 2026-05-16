@@ -67,6 +67,8 @@ map.on('load', async () => {
             .domain([0, d3.max(stations, (d) => d.totalTraffic)])
             .range([0, 25]);
 
+        let stationFlow = d3.scaleQuantize().domain([0, 1]).range([0, 0.5, 1]);
+
         const circles = svg
             .selectAll('circle')
             .data(stations, (d) => d.short_name) // Use station short_name as key for data binding
@@ -84,7 +86,10 @@ map.on('load', async () => {
                     .text(
                         `${d.totalTraffic} trips (${d.departures} departures, ${d.arrivals} arrivals)`,
                     );
-            });
+            })
+            .style('--departure-ratio', (d) =>
+                stationFlow(d.departures / d.totalTraffic),
+            );
 
         // Function to update circle positions when the map moves/zooms
         function updatePositions() {
@@ -134,7 +139,10 @@ map.on('load', async () => {
             circles
                 .data(filteredStations, (d) => d.short_name)
                 .join('circle') // Ensure the data is bound correctly
-                .attr('r', (d) => radiusScale(d.totalTraffic)); // Update circle sizes
+                .attr('r', (d) => radiusScale(d.totalTraffic)) // Update circle sizes
+                .style('--departure-ratio', (d) =>
+                    stationFlow(d.departures / d.totalTraffic),
+                );
         }
 
         if (timeSlider) {
@@ -142,7 +150,7 @@ map.on('load', async () => {
             console.log("Yo")
             updateTimeDisplay();
         }
-        
+
         console.log('Stations with Traffic Data:', stations); // Log to verify traffic data integration
     } catch (error) {
         console.error('Error loading data:', error); // Handle errors

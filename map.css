@@ -1,52 +1,81 @@
 html,
 body {
-  margin: 0;
-  padding: 5;
-  height: 100%;
-  width: 100%;
-  display: flex;
-  justify-content: center; /* Center horizontally */
-  align-items: center; /* Center vertically */
+    margin: 0;
+    padding: 5;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    /* Center horizontally */
+    align-items: center;
+    /* Center vertically */
 }
 
 #map {
-  width: 100%; /* Adjust width to your desired size */
-  height: 100%; /* Adjust height to your desired size */
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Optional: subtle shadow for effect */
-  border-radius: 8px; /* Optional: rounded corners */
+    width: 100%;
+    /* Adjust width to your desired size */
+    height: 100%;
+    /* Adjust height to your desired size */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    /* Optional: subtle shadow for effect */
+    border-radius: 8px;
+    /* Optional: rounded corners */
 }
 
 #map svg {
-  position: absolute;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
+    position: absolute;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
 }
 
-#map svg circle{
-  fill-opacity: 60%;
-  stroke: white;
-  fill: steelblue;
-  pointer-events: auto
+#map svg circle {
+    fill-opacity: 60%;
+    stroke: white;
+    pointer-events: auto;
 }
 
-header{
-  display: flex;
-  gap: 1em;
-  align-items: baseline;
-  width: 100%;
+#map svg circle,
+.legend>div {
+    --color-departures: steelblue;
+    --color-arrivals: darkorange;
+    --color: color-mix(in oklch,
+            var(--color-departures) calc(100% * var(--departure-ratio)),
+            var(--color-arrivals));
+    fill: var(--color);
 }
 
-header label{
-  margin-left: auto;
+.legend {
+    display: flex;
+    margin-block: 0.75em;
+    width: 100%;
 }
 
-time{
+.legend> div {
+    flex: 1;
+    gap: 1px;
+    text-align: center;
+    background-color: var(--color);
+    color: white;
+}
+
+header {
+    display: flex;
+    gap: 1em;
+    align-items: baseline;
+    width: 100%;
+}
+
+header label {
+    margin-left: auto;
+}
+
+time {
     display: block;
 }
 
-em{
+em {
     display: block;
     color: grey;
 }
